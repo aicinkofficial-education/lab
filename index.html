@@ -1,48 +1,1916 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AICINK LAB</title>
+  <title>AICinK | Creative Innovation with AI — 에이아이싱크 공식 홈페이지</title>
+  <meta name="claude:search" content="AICinK(에이아이싱크)의 공식 홈페이지. 브랜드, 스튜디오, 강의(클래스), 도서, 소식, 대표 소개, FAQ, 문의 섹션을 둘러보고 클래스를 장바구니에 담을 수 있는 다크 톤의 에디토리얼 랜딩 페이지입니다. AI 창작·교육 회사 사이트, 포트폴리오형 기업 홈페이지와 비슷합니다." />
+
+  <!-- Pretendard (Korean) + Space Grotesk & Instrument Serif (Display English) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <!-- Tailwind Custom Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Pretendard', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            surface: '#121216',
+            gallery: '#FAFAF9',
+            violetBrand: '#7C3AED',
+            violetLight: '#A78BFA',
+            roseBrand: '#F43F5E',
+            roseLight: '#FDA4AF',
+            ink: '#111113',
+            muted: '#6B7280',
+            lineLight: '#E7E5E4',
+            lineDark: '#27272A',
+          },
+          boxShadow: {
+            pill: '0 8px 32px rgba(0, 0, 0, 0.24)',
+            editorial: '0 20px 50px -20px rgba(9, 9, 11, 0.14)',
+            glowViolet: '0 0 50px -12px rgba(124, 58, 237, 0.55)',
+            glowRose: '0 0 50px -12px rgba(244, 63, 94, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
     body {
-      margin: 0;
-      font-family: sans-serif;
-      background: #f5f7fb;
-      color: #1f2937;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      background-color: #09090B;
+      color: #111113;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Kinetic Hero Spotlight */
+    #heroSection {
+      --mx: 50%;
+      --my: 35%;
+    }
+    .hero-spotlight {
+      background: radial-gradient(640px circle at var(--mx) var(--my), rgba(124, 58, 237, 0.22), transparent 60%),
+                  radial-gradient(520px circle at 82% 24%, rgba(244, 63, 94, 0.16), transparent 55%),
+                  radial-gradient(500px circle at 18% 82%, rgba(6, 182, 212, 0.12), transparent 55%);
+    }
+
+    /* Subtle Studio Grid */
+    .studio-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Infinite Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
       display: flex;
-      min-height: 100vh;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
     }
-    .card {
-      max-width: 680px;
-      width: 100%;
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 40px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-      text-align: center;
+    .marquee-track:hover {
+      animation-play-state: paused;
     }
-    h1 { margin: 0 0 12px; font-size: 32px; }
-    p { margin: 0 0 24px; line-height: 1.6; color: #4b5563; }
-    .badge {
-      display: inline-block;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: #eef2ff;
-      color: #3730a3;
-      font-weight: 600;
-      font-size: 14px;
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth Accordion */
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .faq-item.open .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Toast */
+    @keyframes toastPop {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-pop {
+      animation: toastPop 0.25s ease-out forwards;
     }
   </style>
 </head>
-<body>
-  <div class="card">
-    <div class="badge">AICINK LAB</div>
-    <h1>AICINK LAB 회사 홈페이지</h1>
-    <p>홈페이지가 정상적으로 연결되었습니다. 여기에 원하는 소개 내용을 채워 넣을 수 있습니다.</p>
+<body class="selection:bg-violetBrand/25 selection:text-violetBrand">
+
+  <!-- =====================================================================
+       1. FLOATING GLASSMORPHIC PILL HEADER
+  ====================================================================== -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
+    <div class="max-w-6xl mx-auto pointer-events-auto rounded-full bg-obsidian/80 backdrop-blur-xl border border-white/12 shadow-pill px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#heroSection" class="flex items-center gap-2.5 group focus:outline-none">
+        <svg class="w-8 h-8 shrink-0 transition-transform duration-300 group-hover:rotate-6" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandEmblem" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7C3AED"/>
+              <stop offset="55%" stop-color="#C026D3"/>
+              <stop offset="100%" stop-color="#F43F5E"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#brandEmblem)"/>
+          <path d="M18 9L25.8 25H21.9L20.3 21.4H15.7L14.1 25H10.2L18 9ZM18 14.4L16.7 17.8H19.3L18 14.4Z" fill="#FFFFFF"/>
+          <circle cx="26.5" cy="11.5" r="2.1" fill="#FDE68A"/>
+        </svg>
+        <span class="font-display text-lg font-bold tracking-tight text-white">
+          AICin<span class="text-roseLight">K</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-zinc-300" aria-label="주 메뉴">
+        <a href="#brands" class="hover:text-white transition-colors">Brand</a>
+        <a href="#studio" class="hover:text-white transition-colors">Studio</a>
+        <a href="#courses" class="hover:text-white transition-colors">Courses</a>
+        <a href="#books" class="hover:text-white transition-colors">Books</a>
+        <a href="#news" class="hover:text-white transition-colors">News</a>
+        <a href="#ceo" class="hover:text-white transition-colors">CEO</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        <a href="#board" class="hover:text-white transition-colors">Board</a>
+      </nav>
+
+      <!-- Right Actions: Cart Drawer Trigger + Primary CTA + Mobile Toggle -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openCartDrawer()" aria-label="담은 클래스 보기"
+          class="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 text-zinc-100 text-xs font-semibold transition-colors">
+          <svg class="w-4 h-4 text-violetLight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+          </svg>
+          <span class="hidden sm:inline">클래스함</span>
+          <span id="headerCartBadge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-roseBrand text-white text-[10px] font-extrabold flex items-center justify-center tabular-nums">0</span>
+        </button>
+
+        <a href="#contact"
+          class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-full bg-gradient-to-r from-violetBrand to-roseBrand hover:opacity-95 text-white text-xs font-bold shadow-glowViolet transition-all">
+          프로젝트·교육 문의
+        </a>
+
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-full text-zinc-200 hover:bg-white/10 focus:outline-none" aria-label="메뉴 열기" aria-expanded="false">
+          <svg id="hamburgerIcon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="closeIcon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 pointer-events-auto rounded-3xl bg-obsidian/95 backdrop-blur-xl border border-white/12 p-4 shadow-2xl">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium text-zinc-200 mb-3">
+        <a href="#brands" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10">Brand</a>
+        <a href="#studio" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10">Studio</a>
+        <a href="#courses" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10">Courses</a>
+        <a href="#books" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10">Books</a>
+        <a href="#news" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10">News</a>
+        <a href="#ceo" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10">CEO</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10">Contact</a>
+      <a href="#board" onclick="closeMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10">Board</a>
+      </div>
+      <a href="#contact" onclick="closeMobileMenu()"
+        class="w-full inline-flex items-center justify-center py-3 rounded-xl bg-gradient-to-r from-violetBrand to-roseBrand text-white text-sm font-bold">
+        프로젝트·교육 문의하기
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         2. FULL-VIEWPORT KINETIC DARK HERO
+    ==================================================================== -->
+    <section id="heroSection" class="relative min-h-screen flex items-center bg-obsidian text-white overflow-hidden pt-28 pb-20">
+      <!-- Interactive Spotlight + Studio Grid -->
+      <div class="absolute inset-0 studio-grid pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute inset-0 hero-spotlight pointer-events-none transition-all duration-150" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Editorial Typography -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/12 text-[11px] sm:text-xs font-display font-semibold tracking-[0.06em] text-violetLight mb-7">
+              <span class="w-1.5 h-1.5 rounded-full bg-roseBrand animate-ping"></span>
+              <span>Artificial Intelligence · Convergence · in Korea</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.16] text-white mb-6">
+              AI와 함께 완성하는<br />
+              나만의 <span class="font-serif italic font-normal text-5xl sm:text-6xl lg:text-[64px] bg-gradient-to-r from-violetLight via-fuchsia-300 to-roseLight bg-clip-text text-transparent pr-1">Creative</span><br />
+              포트폴리오
+            </h1>
+
+            <p class="text-[15px] sm:text-[17px] text-zinc-400 leading-relaxed max-w-xl mb-10">
+              기술 중심의 접근을 넘어 창의적 사고와 실무 역량을 함께 성장시킵니다.
+              본질에 집중한 디자인과 크리에이티브, 교육, 출판의 유기적 융합으로 차별화된 디지털 가치를 만듭니다.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <a href="#courses"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-white text-obsidian hover:bg-zinc-200 text-sm sm:text-[15px] font-bold transition-all duration-200 hover:-translate-y-0.5">
+                <span>교육 프로그램 보기</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="#contact"
+                class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-sm sm:text-[15px] font-semibold backdrop-blur-sm transition-all duration-200">
+                <span>맞춤 교육·협업 문의</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive "Live Creative Studio Preview" Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-[28px] bg-surface/90 border border-white/12 p-5 sm:p-6 backdrop-blur-xl shadow-2xl">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-roseBrand"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-2 font-display text-[11px] uppercase tracking-widest text-zinc-400">Live Creative Studio</span>
+                </div>
+                <span id="studioBadge" class="px-2.5 py-0.5 rounded-full bg-violetBrand/20 border border-violetBrand/40 text-[10px] font-bold text-violetLight">01 / ART</span>
+              </div>
+
+              <!-- Dynamic Visual Canvas -->
+              <div id="studioCanvas" class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-obsidian border border-white/10 p-5 flex flex-col justify-between transition-all duration-300">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- 4 Interactive Visual Tabs -->
+              <div id="studioTabs" class="mt-4 grid grid-cols-2 gap-2">
+                <button type="button" data-studio="art" class="studio-tab px-3 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-obsidian transition-all">
+                  01. Graphic &amp; Digital Art
+                </button>
+                <button type="button" data-studio="uiux" class="studio-tab px-3 py-2.5 rounded-xl text-left text-xs font-semibold bg-white/[0.05] text-zinc-400 hover:text-white border border-white/10 transition-all">
+                  02. UI/UX Planning
+                </button>
+                <button type="button" data-studio="game" class="studio-tab px-3 py-2.5 rounded-xl text-left text-xs font-semibold bg-white/[0.05] text-zinc-400 hover:text-white border border-white/10 transition-all">
+                  03. Game Graphics &amp; IP
+                </button>
+                <button type="button" data-studio="workflow" class="studio-tab px-3 py-2.5 rounded-xl text-left text-xs font-semibold bg-white/[0.05] text-zinc-400 hover:text-white border border-white/10 transition-all">
+                  04. AI Workflow &amp; Pub
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. SLEEK TYPOGRAPHIC MARQUEE STRIP
+    ==================================================================== -->
+    <div class="bg-gradient-to-r from-violetBrand via-fuchsia-600 to-roseBrand text-white py-3.5 overflow-hidden border-y border-white/15 select-none">
+      <div class="marquee-track font-display text-xs sm:text-sm font-bold tracking-[0.18em] uppercase">
+        <div class="flex items-center gap-8 pr-8">
+          <span>CREATIVE INNOVATION WITH AI</span><span class="opacity-60">✦</span>
+          <span>AI 실무 교육</span><span class="opacity-60">✦</span>
+          <span>GRAPHIC &amp; DIGITAL ART</span><span class="opacity-60">✦</span>
+          <span>UI/UX DESIGN</span><span class="opacity-60">✦</span>
+          <span>GAME GRAPHICS</span><span class="opacity-60">✦</span>
+          <span>AICINK LAB</span><span class="opacity-60">✦</span>
+          <span>DDALGI SHOP</span><span class="opacity-60">✦</span>
+        </div>
+        <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+          <span>CREATIVE INNOVATION WITH AI</span><span class="opacity-60">✦</span>
+          <span>AI 실무 교육</span><span class="opacity-60">✦</span>
+          <span>GRAPHIC &amp; DIGITAL ART</span><span class="opacity-60">✦</span>
+          <span>UI/UX DESIGN</span><span class="opacity-60">✦</span>
+          <span>GAME GRAPHICS</span><span class="opacity-60">✦</span>
+          <span>AICINK LAB</span><span class="opacity-60">✦</span>
+          <span>DDALGI SHOP</span><span class="opacity-60">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         4. OUR BRAND ECOSYSTEM (GALLERY OFF-WHITE #FAFAF9)
+    ==================================================================== -->
+    <section id="brands" class="bg-gallery text-ink py-24 sm:py-28 scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
+          <div>
+            <p class="font-display text-xs font-bold tracking-[0.18em] uppercase text-violetBrand mb-3">
+              OUR BRANDS
+            </p>
+            <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.2] text-ink">
+              하나의 비전,<br class="sm:hidden" /> 세 개의 크리에이티브 엔진
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-muted max-w-md leading-relaxed">
+            에이아이싱크는 교육·연구·커머스를 유기적으로 연결하는 3개의 브랜드 생태계로 AI 융합 가치를 확장합니다.
+          </p>
+        </div>
+
+        <!-- Interactive 3-Brand Selector + Rich Visual Showcase Panel -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left: 3 Brand Selector Cards -->
+          <div id="brandSelectors" class="lg:col-span-5 flex flex-col gap-3.5">
+            <button type="button" data-brand="aicink"
+              class="brand-btn text-left rounded-2xl p-6 bg-obsidian text-white border border-obsidian shadow-editorial transition-all duration-200">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display text-xs font-bold tracking-widest uppercase text-violetLight">01 · CORE BRAND</span>
+                <span class="text-xs font-bold text-roseLight">Active</span>
+              </div>
+              <h3 class="font-display text-xl font-bold mb-1">AICinK</h3>
+              <p class="font-display text-[11px] font-semibold tracking-wide text-violetLight/90 mb-2">
+                Artificial Intelligence · Convergence · in Korea
+              </p>
+              <p class="text-xs sm:text-[13px] text-zinc-300 leading-relaxed">
+                ‘인공지능(Artificial Intelligence) 융합 in 코리아’의 비전으로 교육, 디자인, 콘텐츠, 출판, 디지털 서비스를 제공하는 대표 브랜드
+              </p>
+            </button>
+
+            <button type="button" data-brand="lab"
+              class="brand-btn text-left rounded-2xl p-6 bg-white text-ink border border-lineLight hover:border-violetBrand/50 transition-all duration-200">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display text-xs font-bold tracking-widest uppercase text-muted">02 · RESEARCH LAB</span>
+                <span class="text-xs font-semibold text-muted">View →</span>
+              </div>
+              <h3 class="font-display text-xl font-bold mb-1.5">AICinK LAB</h3>
+              <p class="text-xs sm:text-[13px] text-muted leading-relaxed">
+                인공지능(Artificial Intelligence) 기술의 본질과 미래 교육·콘텐츠의 가능성을 깊이 탐구하며, 새로운 디지털 패러다임을 실험하는 연구소입니다.
+              </p>
+            </button>
+
+            <button type="button" data-brand="ddalgi"
+              class="brand-btn text-left rounded-2xl p-6 bg-white text-ink border border-lineLight hover:border-roseBrand/50 transition-all duration-200">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display text-xs font-bold tracking-widest uppercase text-muted">03 · COMMERCE</span>
+                <span class="text-xs font-semibold text-muted">View →</span>
+              </div>
+              <h3 class="font-display text-xl font-bold mb-1.5">DDALGI SHOP</h3>
+              <p class="text-xs sm:text-[13px] text-muted leading-relaxed">
+                전자출판물, 문구류, 굿즈 및 라이프스타일 상품을 통해 창의적 가치를 전달하는 콘텐츠 기반 커머스 브랜드
+              </p>
+            </button>
+          </div>
+
+          <!-- Right: Dynamic Brand Showcase Panel -->
+          <div id="brandShowcase" class="lg:col-span-7 rounded-3xl bg-white border border-lineLight p-7 sm:p-10 shadow-editorial flex flex-col justify-between">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. CREATIVE STUDIO & CORE CAPABILITIES (DARK OBSIDIAN)
+    ==================================================================== -->
+    <section id="studio" class="bg-obsidian text-white py-24 sm:py-28 scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Sticky Left Editorial Header -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <p class="font-display text-xs font-bold tracking-[0.18em] uppercase text-roseLight mb-3">
+              WHAT WE DO
+            </p>
+            <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.2] text-white mb-5">
+              AI와 디자인의 경계를<br />
+              허무는 <span class="font-serif italic font-normal text-violetLight">6가지</span> 전문 영역
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-8">
+              단순한 툴 사용법 교육을 넘어, 현업 크리에이티브 디렉팅·UI/UX·게임 그래픽·R&amp;D 및 전자출판까지 통합 솔루션을 제공합니다.
+            </p>
+            <a href="#contact" class="inline-flex items-center gap-2 text-sm font-bold text-violetLight hover:text-white transition-colors">
+              <span>프로젝트 및 맞춤 교육 상담하기</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- Scrolling Asymmetric Right Cards (6 Capabilities) -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- 01 -->
+            <div class="reveal rounded-3xl bg-surface border border-lineDark hover:border-violetBrand/60 p-7 transition-all duration-300 hover:-translate-y-1">
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-xs font-bold text-violetLight tabular-nums">01</span>
+                <span class="w-9 h-9 rounded-xl bg-violetBrand/15 text-violetLight flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2.5">AI 활용 교육 콘텐츠 개발</h3>
+              <p class="text-xs sm:text-[13.5px] text-zinc-400 leading-relaxed">생성형 AI 실무 및 디지털 전환(DX/AX)을 위한 기관·개인 맞춤형 교육 프로그램을 연구하고 개발합니다.</p>
+            </div>
+
+            <!-- 02 -->
+            <div class="reveal sm:mt-8 rounded-3xl bg-surface border border-lineDark hover:border-roseBrand/60 p-7 transition-all duration-300 hover:-translate-y-1">
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-xs font-bold text-roseLight tabular-nums">02</span>
+                <span class="w-9 h-9 rounded-xl bg-roseBrand/15 text-roseLight flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" /></svg>
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2.5">그래픽 디자인 &amp; 디지털 아트</h3>
+              <p class="text-xs sm:text-[13.5px] text-zinc-400 leading-relaxed">AI 이미지 생성 기술과 감각적인 크리에이티브 디렉팅을 결합해 독창적인 비주얼 아트워크를 완성합니다.</p>
+            </div>
+
+            <!-- 03 -->
+            <div class="reveal rounded-3xl bg-surface border border-lineDark hover:border-cyan-400/60 p-7 transition-all duration-300 hover:-translate-y-1">
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-xs font-bold text-cyan-300 tabular-nums">03</span>
+                <span class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2.5">UI/UX 디자인 기획</h3>
+              <p class="text-xs sm:text-[13.5px] text-zinc-400 leading-relaxed">사용자 중심의 리서치와 AI 프로토타이핑을 통해 직관적이고 완성도 높은 디지털 프로덕트 인터페이스를 설계합니다.</p>
+            </div>
+
+            <!-- 04 -->
+            <div class="reveal sm:mt-8 rounded-3xl bg-surface border border-lineDark hover:border-amber-400/60 p-7 transition-all duration-300 hover:-translate-y-1">
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-xs font-bold text-amber-300 tabular-nums">04</span>
+                <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2.5">게임 그래픽 &amp; IP 콘텐츠 제작</h3>
+              <p class="text-xs sm:text-[13.5px] text-zinc-400 leading-relaxed">독창적인 세계관 콘셉트 아트, 게임 에셋 제작부터 캐릭터 및 브랜드 IP 확장까지 폭넓게 구현합니다.</p>
+            </div>
+
+            <!-- 05 -->
+            <div class="reveal rounded-3xl bg-surface border border-lineDark hover:border-violetBrand/60 p-7 transition-all duration-300 hover:-translate-y-1">
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-xs font-bold text-violetLight tabular-nums">05</span>
+                <span class="w-9 h-9 rounded-xl bg-violetBrand/15 text-violetLight flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z" /></svg>
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2.5">디지털 창작 도구 활용 교육</h3>
+              <p class="text-xs sm:text-[13.5px] text-zinc-400 leading-relaxed">현업 창작자와 디자이너가 최신 AI 및 디지털 도구를 자유자재로 다룰 수 있도록 툴 마스터리 워크숍을 운영합니다.</p>
+            </div>
+
+            <!-- 06 -->
+            <div class="reveal sm:mt-8 rounded-3xl bg-surface border border-lineDark hover:border-roseBrand/60 p-7 transition-all duration-300 hover:-translate-y-1">
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-xs font-bold text-roseLight tabular-nums">06</span>
+                <span class="w-9 h-9 rounded-xl bg-roseBrand/15 text-roseLight flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2.5">AI 기반 R&amp;D &amp; 전자출판</h3>
+              <p class="text-xs sm:text-[13.5px] text-zinc-400 leading-relaxed">AICinK LAB의 연구개발 성과를 전자책·교육 콘텐츠 및 DDALGI SHOP 굿즈 커머스로 연결합니다.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. AICinK OFFICIAL COURSES & PROGRAMS (LIGHT GALLERY)
+    ==================================================================== -->
+    <section id="courses" class="bg-gallery text-ink py-24 sm:py-28 scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+          <div>
+            <p class="font-display text-xs font-bold tracking-[0.18em] uppercase text-violetBrand mb-3">
+              AI EDUCATION
+            </p>
+            <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-ink">
+              실전 포트폴리오를 완성하는 공식 클래스
+            </h2>
+          </div>
+
+          <!-- Course Filter Pills -->
+          <div id="courseFilters" class="flex flex-wrap gap-2" role="tablist">
+            <button type="button" data-cfilter="all" class="course-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-obsidian text-white transition-all">전체</button>
+            <button type="button" data-cfilter="basic" class="course-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-muted border border-lineLight hover:border-obsidian hover:text-ink transition-all">입문/기초</button>
+            <button type="button" data-cfilter="design" class="course-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-muted border border-lineLight hover:border-obsidian hover:text-ink transition-all">이미지·디자인</button>
+            <button type="button" data-cfilter="pipeline" class="course-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-muted border border-lineLight hover:border-obsidian hover:text-ink transition-all">파이프라인·실무</button>
+          </div>
+        </div>
+
+        <!-- 4 Official Course Cards Grid -->
+        <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PUBLISHING / BOOKS
+    ============================================================ -->
+    <section id="books" class="bg-white text-ink py-24 sm:py-28 border-t border-lineLight scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+          <div>
+            <p class="font-display text-xs font-bold tracking-[0.18em] uppercase text-roseBrand mb-3">PUBLISHING</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.2] text-ink">
+              마음을 담아 펴내는 <span class="font-serif italic font-normal bg-gradient-to-r from-violetBrand to-roseBrand bg-clip-text text-transparent">도서 출판</span>
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-muted max-w-md leading-relaxed">
+            AICinK와 DDALGI가 기획하고 만든 전자책·그림책을 소개합니다.
+          </p>
+        </div>
+        <div id="booksGrid" class="grid grid-cols-1 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         NEWS & NOTICE
+    ============================================================ -->
+    <section id="news" class="bg-obsidian text-white py-24 sm:py-28 scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+          <div>
+            <p class="font-display text-xs font-bold tracking-[0.18em] uppercase text-roseLight mb-3">NEWS &amp; NOTICE</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.2] text-white">
+              AICinK의 <span class="font-serif italic font-normal text-violetLight">새로운 소식</span>
+            </h2>
+          </div>
+          <div id="newsFilters" class="flex flex-wrap gap-2" role="tablist">
+            <button type="button" data-nfilter="all" class="news-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-obsidian transition-all">전체</button>
+            <button type="button" data-nfilter="press" class="news-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/[0.05] text-zinc-400 border border-white/10 hover:text-white transition-all">뉴스·보도</button>
+            <button type="button" data-nfilter="notice" class="news-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/[0.05] text-zinc-400 border border-white/10 hover:text-white transition-all">공지사항</button>
+          </div>
+        </div>
+        <div class="rounded-3xl bg-surface border border-lineDark overflow-hidden">
+          <!-- Toolbar -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-5 sm:px-7 py-4 border-b border-lineDark">
+            <p class="text-xs text-zinc-400">전체 <span id="newsCount" class="font-bold text-white tabular-nums">0</span>건</p>
+            <div class="relative w-full sm:w-72">
+              <input id="newsSearch" type="search" placeholder="제목·내용 검색" aria-label="게시글 검색"
+                class="w-full rounded-full bg-white/[0.05] border border-white/10 pl-4 pr-4 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-violetBrand focus:ring-2 focus:ring-violetBrand/20 transition-all" />
+            </div>
+          </div>
+          <!-- Header row (desktop) -->
+          <div class="hidden sm:grid grid-cols-[72px_104px_1fr_130px] gap-4 px-7 py-3 text-[11px] font-display font-bold tracking-widest uppercase text-zinc-500 border-b border-lineDark">
+            <span>No.</span><span>분류</span><span>제목</span><span class="text-right">등록일</span>
+          </div>
+          <!-- Rows -->
+          <div id="newsList" class="divide-y divide-lineDark"></div>
+          <!-- Pagination -->
+          <div id="newsPager" class="flex justify-center items-center gap-1.5 px-5 py-5 border-t border-lineDark"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. CEO MESSAGE & PHILOSOPHY (EDITORIAL MAGAZINE LAYOUT)
+    ==================================================================== -->
+    <section id="ceo" class="bg-white text-ink py-24 sm:py-28 border-t border-lineLight scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left: Eyebrow & Oversized Pull Quote -->
+          <div class="lg:col-span-5">
+            <p class="font-display text-xs font-bold tracking-[0.18em] uppercase text-roseBrand mb-4">
+              CEO MESSAGE
+            </p>
+            <blockquote class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight leading-[1.35] text-ink">
+              “사람 중심의 기술로,<br />
+              고객 여러분의 잠재력을<br />
+              <span class="bg-gradient-to-r from-violetBrand to-roseBrand bg-clip-text text-transparent">극대화</span>합니다.”
+            </blockquote>
+            <div class="mt-8 flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-full bg-obsidian text-white font-display font-bold flex items-center justify-center text-sm">
+                SJ
+              </div>
+              <div>
+                <p class="text-sm font-extrabold text-ink">심진해 대표</p>
+                <p class="text-xs text-muted">에이아이싱크 (AICinK) Founder &amp; CEO</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Authentic Greeting -->
+          <div class="lg:col-span-7 space-y-5 text-[15px] sm:text-base text-muted leading-[1.85]">
+            <p class="text-ink font-semibold text-base sm:text-lg">
+              안녕하십니까, AICinK 대표 심진해입니다.
+            </p>
+            <p>
+              AICinK는 인공지능(Artificial Intelligence) 기술과 콘텐츠의 결합을 통해 교육, 디자인, 개발, 출판 등 다양한 산업 분야에서 새로운 가능성을 탐구하는 인공지능(Artificial Intelligence) 융합 전문 기업입니다.
+            </p>
+            <p>
+              빠르게 변화하는 인공지능(Artificial Intelligence) 시대일수록 중요한 것은 단순한 기술 습득이 아니라, 각자의 창의성과 지식을 기술과 연결해 실제 결과물로 만들어내는 역량입니다. AICinK는 실무 중심의 교육과 연구(AICinK LAB), 그리고 콘텐츠 커머스(DDALGI SHOP)를 통해 개인과 조직의 지속 가능한 디지털 혁신을 함께 만들어가겠습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Core Pillars -->
+        <div class="reveal mt-16 pt-12 border-t border-lineLight grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-2xl bg-gallery border border-lineLight p-6">
+            <span class="font-display text-xs font-bold text-violetBrand">PILLAR 01</span>
+            <h3 class="text-lg font-extrabold text-ink mt-2 mb-2">AI 실무 교육 전문</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">입문자부터 실무자까지 포트폴리오와 업무 결과물을 완성하는 현장 중심 커리큘럼</p>
+          </div>
+          <div class="rounded-2xl bg-gallery border border-lineLight p-6">
+            <span class="font-display text-xs font-bold text-roseBrand">PILLAR 02</span>
+            <h3 class="text-lg font-extrabold text-ink mt-2 mb-2">융합 콘텐츠 개발</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">그래픽·UI/UX·게임·전자출판을 아우르는 디지털 크리에이티브 콘텐츠 기획 및 제작</p>
+          </div>
+          <div class="rounded-2xl bg-gallery border border-lineLight p-6">
+            <span class="font-display text-xs font-bold text-ink">PILLAR 03</span>
+            <h3 class="text-lg font-extrabold text-ink mt-2 mb-2">비즈니스 혁신</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">AI 파이프라인 구축과 R&amp;D를 통해 기업과 기관의 실질적인 디지털 전환(AX) 지원</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. INTERACTIVE FAQ ACCORDION & CONTACT HUB
+    ==================================================================== -->
+    <section id="faq" class="bg-obsidian text-white py-24 sm:py-28 scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start scroll-mt-24">
+
+          <!-- Left Column: Direct Contact Cards + FAQ Accordion -->
+          <div class="lg:col-span-5 space-y-8">
+            <div>
+              <p class="font-display text-xs font-bold tracking-[0.18em] uppercase text-violetLight mb-3">
+                FAQ &amp; DIRECT CONTACT
+              </p>
+              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
+                자주 묻는 질문과<br />빠른 상담 안내
+              </h2>
+            </div>
+
+            <!-- Direct Contact Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="tel:010-9135-2810" class="rounded-2xl bg-surface border border-lineDark hover:border-violetBrand/60 p-4 transition-colors">
+                <p class="text-[11px] font-bold text-violetLight mb-1">전화 문의</p>
+                <p class="text-sm font-bold text-white tabular-nums">010-9135-2810</p>
+              </a>
+              <a href="mailto:aicinkofficial@gmail.com" class="rounded-2xl bg-surface border border-lineDark hover:border-roseBrand/60 p-4 transition-colors">
+                <p class="text-[11px] font-bold text-roseLight mb-1">이메일 문의</p>
+                <p class="text-sm font-bold text-white">aicinkofficial@gmail.com</p>
+              </a>
+              <div class="sm:col-span-2 rounded-2xl bg-surface border border-lineDark p-4">
+                <p class="text-[11px] font-bold text-zinc-400 mb-1">오피스 주소</p>
+                <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">서울 서대문구 대현동 104-5 신촌푸르지오시티</p>
+              </div>
+            </div>
+
+            <!-- Interactive FAQ Accordion -->
+            <div class="divide-y divide-lineDark border-y border-lineDark">
+              <div class="faq-item py-4">
+                <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left gap-4 focus:outline-none">
+                  <span class="text-sm font-bold text-white">공식 클래스는 어떻게 수강할 수 있나요?</span>
+                  <span class="faq-icon text-xl text-violetLight transition-transform duration-200">+</span>
+                </button>
+                <div class="faq-body">
+                  <div class="overflow-hidden">
+                    <p class="pt-3 text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
+                      원하시는 클래스를 ‘담기 +’로 선택하신 뒤 문의 폼을 접수해 주시면, 일정 안내 및 수강 등록 절차를 담당자가 개별 안내해 드립니다.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item py-4">
+                <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left gap-4 focus:outline-none">
+                  <span class="text-sm font-bold text-white">기업·기관 맞춤형 출강 및 워크숍도 가능한가요?</span>
+                  <span class="faq-icon text-xl text-violetLight transition-transform duration-200">+</span>
+                </button>
+                <div class="faq-body">
+                  <div class="overflow-hidden">
+                    <p class="pt-3 text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
+                      네, 가능합니다. 기관의 직무와 학습자 수준에 맞춰 생성형 AI 실무, 이미지 디자인, 파이프라인 구축 등 맞춤형 커리큘럼과 제안서를 구성해 드립니다.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item py-4">
+                <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left gap-4 focus:outline-none">
+                  <span class="text-sm font-bold text-white">디자인·게임 그래픽·UI/UX 협업은 어떻게 진행되나요?</span>
+                  <span class="faq-icon text-xl text-violetLight transition-transform duration-200">+</span>
+                </button>
+                <div class="faq-body">
+                  <div class="overflow-hidden">
+                    <p class="pt-3 text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
+                      문의 탭에서 ‘디자인·콘텐츠 협업’을 선택해 프로젝트 개요와 희망 일정을 남겨주시면 사전 미팅을 통해 범위와 견적을 상세히 안내해 드립니다.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item py-4">
+                <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left gap-4 focus:outline-none">
+                  <span class="text-sm font-bold text-white">DDALGI SHOP 전자출판물과 굿즈는 어디서 확인하나요?</span>
+                  <span class="faq-icon text-xl text-violetLight transition-transform duration-200">+</span>
+                </button>
+                <div class="faq-body">
+                  <div class="overflow-hidden">
+                    <p class="pt-3 text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
+                      DDALGI SHOP은 AICinK의 전자출판물, 문구류, 라이프스타일 굿즈를 선보이는 커머스 브랜드입니다. 단체 구매 및 협업 문의도 아래 폼을 통해 접수하실 수 있습니다.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Modern Inquiry Form Card -->
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl bg-white text-ink p-6 sm:p-8 lg:p-10 shadow-2xl">
+              <div class="mb-6">
+                <p class="font-display text-xs font-bold tracking-[0.16em] uppercase text-violetBrand mb-1.5">START A CONVERSATION</p>
+                <h3 class="text-2xl font-extrabold text-ink">프로젝트 · 교육 문의하기</h3>
+              </div>
+
+              <!-- 3 Interactive Inquiry Category Tabs -->
+              <div id="inquiryTabs" class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-gallery border border-lineLight mb-6">
+                <button type="button" data-itype="개인 수강 문의" class="itype-btn py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-bold bg-obsidian text-white transition-all">개인 수강 문의</button>
+                <button type="button" data-itype="기업·기관 출강" class="itype-btn py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-semibold text-muted hover:text-ink transition-all">기업·기관 출강</button>
+                <button type="button" data-itype="디자인·콘텐츠 협업" class="itype-btn py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-semibold text-muted hover:text-ink transition-all">디자인·콘텐츠 협업</button>
+              </div>
+
+              <!-- Auto-Synced Cart Courses Display -->
+              <div id="formCartBox" class="hidden mb-5 rounded-2xl bg-violetBrand/[0.06] border border-violetBrand/20 p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-violetBrand">선택한 공식 클래스 (<span id="formCartTotal" class="tabular-nums">0원</span>)</span>
+                  <button type="button" onclick="openCartDrawer()" class="text-[11px] font-bold text-muted hover:text-ink underline">클래스함 관리</button>
+                </div>
+                <div id="formCartChips" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <form id="contactForm" novalidate class="space-y-4">
+                <input type="hidden" id="inquiryTypeInput" value="개인 수강 문의" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="senderName" class="block text-xs font-bold text-ink mb-1.5">이름 / 담당자명 <span class="text-roseBrand">*</span></label>
+                    <input id="senderName" type="text" required placeholder="성함을 입력해 주세요"
+                      class="w-full rounded-xl bg-gallery border border-lineLight px-3.5 py-3 text-sm focus:bg-white focus:border-violetBrand focus:ring-2 focus:ring-violetBrand/20 focus:outline-none transition-all" />
+                    <p class="err-msg hidden mt-1 text-xs text-roseBrand">성함을 입력해 주세요.</p>
+                  </div>
+                  <div>
+                    <label for="senderOrg" class="block text-xs font-bold text-ink mb-1.5">소속 / 기관명 <span class="text-muted font-normal">(선택)</span></label>
+                    <input id="senderOrg" type="text" placeholder="회사, 기관 또는 개인"
+                      class="w-full rounded-xl bg-gallery border border-lineLight px-3.5 py-3 text-sm focus:bg-white focus:border-violetBrand focus:ring-2 focus:ring-violetBrand/20 focus:outline-none transition-all" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="senderPhone" class="block text-xs font-bold text-ink mb-1.5">연락처 <span class="text-roseBrand">*</span></label>
+                    <input id="senderPhone" type="tel" required placeholder="010-0000-0000"
+                      class="w-full rounded-xl bg-gallery border border-lineLight px-3.5 py-3 text-sm focus:bg-white focus:border-violetBrand focus:ring-2 focus:ring-violetBrand/20 focus:outline-none transition-all" />
+                    <p class="err-msg hidden mt-1 text-xs text-roseBrand">올바른 연락처를 입력해 주세요.</p>
+                  </div>
+                  <div>
+                    <label for="senderEmail" class="block text-xs font-bold text-ink mb-1.5">이메일 <span class="text-roseBrand">*</span></label>
+                    <input id="senderEmail" type="email" required placeholder="example@aicink.co.kr"
+                      class="w-full rounded-xl bg-gallery border border-lineLight px-3.5 py-3 text-sm focus:bg-white focus:border-violetBrand focus:ring-2 focus:ring-violetBrand/20 focus:outline-none transition-all" />
+                    <p class="err-msg hidden mt-1 text-xs text-roseBrand">올바른 이메일 주소를 입력해 주세요.</p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="senderMsg" class="block text-xs font-bold text-ink mb-1.5">문의 내용 <span class="text-roseBrand">*</span></label>
+                  <textarea id="senderMsg" rows="4" required placeholder="희망하시는 클래스, 출강 일정, 또는 디자인·콘텐츠 협업 내용을 자유롭게 작성해 주세요."
+                    class="w-full rounded-xl bg-gallery border border-lineLight px-3.5 py-3 text-sm focus:bg-white focus:border-violetBrand focus:ring-2 focus:ring-violetBrand/20 focus:outline-none transition-all resize-y"></textarea>
+                  <p class="err-msg hidden mt-1 text-xs text-roseBrand">문의 내용을 입력해 주세요.</p>
+                </div>
+
+                <div>
+                  <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                    <input id="privacyCheck" type="checkbox" required class="mt-0.5 w-4 h-4 rounded accent-violetBrand" />
+                    <span class="text-xs text-muted leading-relaxed">
+                      입력하신 개인정보는 문의 응대 및 상담 목적으로만 이용되며, 관련 법령에 따라 안전하게 관리됩니다.
+                    </span>
+                  </label>
+                  <p id="privacyErr" class="hidden mt-1 text-xs text-roseBrand">개인정보 수집·이용에 동의해 주세요.</p>
+                </div>
+
+                <button type="submit"
+                  class="w-full py-4 rounded-xl bg-gradient-to-r from-violetBrand to-roseBrand hover:opacity-95 text-white text-sm font-bold shadow-glowViolet transition-all duration-200 hover:-translate-y-0.5">
+                  문의 접수하기
+                </button>
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT BOARD -->
+    <section id="board" class="bg-gallery text-ink py-24 sm:py-28 border-t border-lineLight scroll-mt-16">
+      <div class="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-white border border-lineLight p-6 sm:p-8 lg:p-10 shadow-editorial">
+          <div id="boardPanel">
+                <div class="mb-5">
+                  <p class="font-display text-xs font-bold tracking-[0.16em] uppercase text-violetBrand mb-1.5">BOARD</p>
+                  <h3 class="text-2xl font-extrabold text-ink">게시판</h3>
+                  <p class="text-xs text-muted mt-1.5 leading-relaxed">연락처 등 개인정보는 적지 말아 주세요. 모든 글은 다른 방문자에게 공개됩니다.</p>
+                </div>
+
+                <form id="boardForm" class="space-y-3 mb-6" novalidate>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input id="boardName" type="text" maxlength="20" placeholder="이름 / 닉네임"
+                      class="sm:col-span-1 w-full rounded-xl bg-gallery border border-lineLight px-3.5 py-3 text-sm focus:bg-white focus:border-violetBrand focus:ring-2 focus:ring-violetBrand/20 focus:outline-none transition-all" />
+                    <input id="boardTitle" type="text" maxlength="60" placeholder="제목"
+                      class="sm:col-span-2 w-full rounded-xl bg-gallery border border-lineLight px-3.5 py-3 text-sm focus:bg-white focus:border-violetBrand focus:ring-2 focus:ring-violetBrand/20 focus:outline-none transition-all" />
+                  </div>
+                  <textarea id="boardBody" rows="3" maxlength="1000" placeholder="내용을 입력해 주세요."
+                    class="w-full rounded-xl bg-gallery border border-lineLight px-3.5 py-3 text-sm focus:bg-white focus:border-violetBrand focus:ring-2 focus:ring-violetBrand/20 focus:outline-none transition-all resize-y"></textarea>
+                  <div class="flex items-center justify-between gap-3">
+                    <p id="boardMsg" class="text-xs text-roseBrand min-h-[1rem]"></p>
+                    <button type="submit" id="boardSubmit" class="px-6 py-3 rounded-xl bg-obsidian hover:bg-violetBrand text-white text-sm font-bold transition-colors">글 올리기</button>
+                  </div>
+                </form>
+
+                <div id="boardStatus" class="text-xs text-muted py-6 text-center">게시판을 불러오는 중입니다…</div>
+                <ul id="boardList" class="divide-y divide-lineLight border-t border-lineLight"></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       9. BOLD EDITORIAL FOOTER
+  ====================================================================== -->
+  <footer class="bg-obsidian text-zinc-400 pt-16 pb-12 border-t border-lineDark overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <!-- Oversized Subtle Display Wordmark -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-lineDark">
+        <p class="font-display text-6xl sm:text-8xl lg:text-[116px] font-bold tracking-tighter leading-none text-white/[0.08] select-none">
+          AICinK<span class="text-roseBrand/40">.</span>
+        </p>
+        <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+          class="self-start sm:self-end inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface border border-lineDark hover:border-white/30 text-xs font-semibold text-zinc-200 transition-colors">
+          <span>Back to Top</span>
+          <span aria-hidden="true">↑</span>
+        </button>
+      </div>
+
+      <!-- Real Legal & Company Details -->
+      <div class="pt-8 grid grid-cols-1 md:grid-cols-12 gap-6 text-xs leading-relaxed">
+        <div class="md:col-span-8 space-y-1.5">
+          <p class="text-zinc-200 font-semibold">
+            법인명 에이아이싱크 AICinK &nbsp;|&nbsp; 대표자 심진해 &nbsp;|&nbsp; 사업자등록번호 102-07-08234
+          </p>
+          <p>
+            전화 010-9135-2810 &nbsp;|&nbsp; 개인정보관리책임자 심진해 (aicinkofficial@gmail.com)
+          </p>
+          <p>
+            주소 서울 서대문구 대현동 104-5 신촌푸르지오시티
+          </p>
+        </div>
+        <div class="md:col-span-4 md:text-right flex flex-col justify-end">
+          <p class="text-zinc-500">© 2026 AICinK. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SLIDE-OVER CART / SAVED COURSES DRAWER
+  ====================================================================== -->
+  <div id="cartDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm" onclick="closeCartDrawer()"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white text-ink shadow-2xl translate-x-full transition-transform duration-300 flex flex-col" aria-label="담은 클래스함">
+    <div class="px-6 py-5 border-b border-lineLight flex items-center justify-between">
+      <div>
+        <p class="font-display text-[11px] font-bold tracking-widest uppercase text-violetBrand">SAVED COURSES</p>
+        <h3 class="text-lg font-extrabold text-ink">담은 공식 클래스</h3>
+      </div>
+      <button type="button" onclick="closeCartDrawer()" class="p-2 rounded-xl text-muted hover:bg-gallery" aria-label="닫기">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <div id="cartDrawerList" class="flex-1 overflow-y-auto p-6 space-y-3">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="p-6 border-t border-lineLight bg-gallery space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-semibold text-muted">예상 수강료 합계</span>
+        <span id="cartDrawerTotal" class="text-xl font-extrabold text-ink tabular-nums">0원</span>
+      </div>
+      <button type="button" onclick="goToInquiryFromCart()"
+        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-violetBrand to-roseBrand text-white text-sm font-bold shadow-glowViolet hover:opacity-95 transition-opacity">
+        선택한 클래스로 수강 문의하기 →
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       COURSE DETAIL MODAL
+  ====================================================================== -->
+  <div id="courseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-white text-ink rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="px-6 py-5 border-b border-lineLight flex items-start justify-between gap-4">
+        <div>
+          <span id="cModalBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-violetBrand/10 text-violetBrand text-[11px] font-bold mb-1.5"></span>
+          <h3 id="cModalTitle" class="text-xl font-extrabold text-ink"></h3>
+        </div>
+        <button type="button" onclick="closeModal('courseModal')" class="p-2 rounded-xl text-muted hover:bg-gallery" aria-label="닫기">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+        <div class="flex items-baseline justify-between pb-3 border-b border-lineLight">
+          <span class="text-xs font-semibold text-muted">공식 수강료</span>
+          <span id="cModalPrice" class="text-2xl font-extrabold text-ink tabular-nums"></span>
+        </div>
+        <p id="cModalDesc" class="text-sm text-muted leading-relaxed"></p>
+        <div class="rounded-2xl bg-gallery border border-lineLight p-4">
+          <p class="text-xs font-bold text-ink mb-2">추천 수강 대상</p>
+          <p id="cModalTarget" class="text-xs sm:text-sm text-muted"></p>
+        </div>
+        <div>
+          <p class="text-xs font-bold text-ink mb-2">상세 커리큘럼</p>
+          <ul id="cModalSyllabus" class="space-y-2 text-sm text-ink bg-gallery rounded-2xl p-4 border border-lineLight"></ul>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-gallery border-t border-lineLight flex justify-end gap-2">
+        <button type="button" onclick="closeModal('courseModal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-muted hover:bg-zinc-200 transition-colors">닫기</button>
+        <button type="button" id="cModalAddBtn" class="px-5 py-2.5 rounded-xl bg-obsidian hover:bg-violetBrand text-white text-sm font-bold transition-colors">클래스함에 담기 +</button>
+      </div>
+    </div>
   </div>
+
+  <!-- =====================================================================
+       INQUIRY CONFIRMATION MODAL
+  ====================================================================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-white text-ink rounded-3xl shadow-2xl max-w-md w-full p-7 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-violetBrand/10 text-violetBrand flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+      </div>
+      <h3 class="text-xl font-extrabold text-ink">문의가 정상 접수되었습니다</h3>
+      <p class="text-sm text-muted mt-2 leading-relaxed">
+        에이아이싱크(AICinK) 담당자가 확인 후 기재해 주신 연락처로 빠르게 안내드리겠습니다.
+      </p>
+      <div id="confirmDetails" class="mt-5 text-left bg-gallery rounded-2xl p-4 text-xs space-y-2 border border-lineLight"></div>
+      <button type="button" onclick="closeModal('confirmModal')" class="mt-6 w-full py-3 rounded-xl bg-obsidian hover:bg-violetBrand text-white text-sm font-bold transition-colors">
+        확인
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastEl" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-obsidian text-white text-xs sm:text-sm font-semibold border border-white/15 shadow-2xl"></div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: INTERACTIVE STUDIO, BRANDS, COURSES, CART & FORM
+  ====================================================================== -->
+  <script>
+    // 1. Kinetic Hero Mouse Spotlight
+    const heroSection = document.getElementById('heroSection');
+    heroSection.addEventListener('mousemove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      heroSection.style.setProperty('--mx', `${x}%`);
+      heroSection.style.setProperty('--my', `${y}%`);
+    });
+
+    // 2. Live Creative Studio Preview (4 Interactive Tabs)
+    const studioData = {
+      art: {
+        badge: '01 / ART',
+        title: 'Graphic & Digital Art',
+        sub: 'AI 이미지 생성 + 크리에이티브 디렉팅',
+        tags: ['Midjourney', 'Concept Art', 'Editorial Visual'],
+        bg: 'from-[#1B1035] via-[#2E1065] to-[#09090B]',
+        svg: `<svg class="w-full h-36" viewBox="0 0 320 150" fill="none">
+          <circle cx="115" cy="75" r="46" fill="#7C3AED" fill-opacity="0.35" stroke="#A78BFA" stroke-width="1.5"/>
+          <circle cx="178" cy="68" r="38" fill="#F43F5E" fill-opacity="0.35" stroke="#FDA4AF" stroke-width="1.5"/>
+          <path d="M55 118C105 42 195 130 265 44" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="265" cy="44" r="5" fill="#FDE68A"/>
+        </svg>`
+      },
+      uiux: {
+        badge: '02 / UI·UX',
+        title: 'UI/UX Design Planning',
+        sub: '사용자 경험 설계 & 인터랙티브 프로토타입',
+        tags: ['Design System', 'Wireframe', 'AI Prototyping'],
+        bg: 'from-[#0C1D36] via-[#1E1B4B] to-[#09090B]',
+        svg: `<svg class="w-full h-36" viewBox="0 0 320 150" fill="none">
+          <rect x="26" y="16" width="160" height="116" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#38BDF8" stroke-opacity="0.5"/>
+          <rect x="40" y="32" width="70" height="10" rx="4" fill="#38BDF8"/>
+          <rect x="40" y="52" width="128" height="32" rx="6" fill="#7C3AED" fill-opacity="0.35"/>
+          <rect x="40" y="94" width="58" height="22" rx="6" fill="#F43F5E"/>
+          <rect x="202" y="34" width="90" height="98" rx="14" fill="#FFFFFF" fill-opacity="0.08" stroke="#A78BFA" stroke-opacity="0.6"/>
+          <circle cx="247" cy="72" r="18" stroke="#F43F5E" stroke-width="2.5"/>
+        </svg>`
+      },
+      game: {
+        badge: '03 / GAME IP',
+        title: 'Game Graphics & IP',
+        sub: '세계관 콘셉트 아트 & 캐릭터 IP 확장',
+        tags: ['Character IP', 'Game Assets', 'Worldbuilding'],
+        bg: 'from-[#2A0E1E] via-[#3B0764] to-[#09090B]',
+        svg: `<svg class="w-full h-36" viewBox="0 0 320 150" fill="none">
+          <polygon points="160,16 238,58 238,118 160,142 82,118 82,58" fill="#F43F5E" fill-opacity="0.16" stroke="#FDA4AF" stroke-width="1.5"/>
+          <polygon points="160,36 212,64 212,106 160,124 108,106 108,64" fill="#7C3AED" fill-opacity="0.3" stroke="#C4B5FD" stroke-width="1.5"/>
+          <circle cx="160" cy="82" r="14" fill="#FDE68A"/>
+        </svg>`
+      },
+      workflow: {
+        badge: '04 / PIPELINE',
+        title: 'AI Workflow & Publishing',
+        sub: '자동화 파이프라인 · 전자출판 · 커머스',
+        tags: ['Automation', 'AICinK LAB', 'DDALGI SHOP'],
+        bg: 'from-[#0B2328] via-[#172554] to-[#09090B]',
+        svg: `<svg class="w-full h-36" viewBox="0 0 320 150" fill="none">
+          <rect x="24" y="48" width="72" height="54" rx="10" fill="#7C3AED" fill-opacity="0.3" stroke="#A78BFA"/>
+          <path d="M96 75H124" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <rect x="124" y="38" width="72" height="74" rx="12" fill="#F43F5E" fill-opacity="0.3" stroke="#FDA4AF"/>
+          <path d="M196 75H224" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <rect x="224" y="48" width="72" height="54" rx="10" fill="#06B6D4" fill-opacity="0.25" stroke="#67E8F9"/>
+        </svg>`
+      }
+    };
+
+    function renderStudioPreview(key) {
+      const data = studioData[key];
+      const canvas = document.getElementById('studioCanvas');
+      document.getElementById('studioBadge').textContent = data.badge;
+      canvas.className = `relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br ${data.bg} border border-white/10 p-5 flex flex-col justify-between transition-all duration-300`;
+      canvas.innerHTML = `
+        <div class="flex flex-wrap gap-1.5">
+          ${data.tags.map((t) => `<span class="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-semibold text-zinc-200">${t}</span>`).join('')}
+        </div>
+        <div class="my-auto">${data.svg}</div>
+        <div>
+          <p class="font-display text-base font-bold text-white">${data.title}</p>
+          <p class="text-xs text-zinc-300 mt-0.5">${data.sub}</p>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('#studioTabs .studio-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#studioTabs .studio-tab').forEach((b) => {
+          b.className = 'studio-tab px-3 py-2.5 rounded-xl text-left text-xs font-semibold bg-white/[0.05] text-zinc-400 hover:text-white border border-white/10 transition-all';
+        });
+        btn.className = 'studio-tab px-3 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-obsidian transition-all';
+        renderStudioPreview(btn.dataset.studio);
+      });
+    });
+
+    // 3. Brand Ecosystem Interactive Selector (AICinK / AICinK LAB / DDALGI SHOP)
+    const brandDetails = {
+      aicink: {
+        eyebrow: 'CORE BRAND · AICinK',
+        name: 'AICinK',
+        headline: 'Artificial Intelligence · Convergence · in Korea · 인공지능(Artificial Intelligence) 융합 in 코리아',
+        desc: '‘인공지능(Artificial Intelligence) 융합 in 코리아’를 뜻하는 AICinK는, 대한민국의 다양한 산업·디자인·교육 현장에 인공지능(Artificial Intelligence)을 유기적으로 융합하여 개인과 기업이 실질적인 디지털 경쟁력을 확보할 수 있도록 돕는 에이아이싱크의 대표 브랜드입니다.',
+        highlights: ['생성형 AI 실무 교육', '크리에이티브 포트폴리오', '디지털 전환 컨설팅', '융합 콘텐츠 기획'],
+        accent: 'from-violetBrand to-indigo-600'
+      },
+      lab: {
+        eyebrow: 'RESEARCH LAB · 연구소',
+        name: 'AICinK LAB',
+        headline: '인공지능(Artificial Intelligence)의 본질을 탐구하는 연구소',
+        desc: '인공지능(Artificial Intelligence) 기술의 본질과 미래 교육·콘텐츠의 가능성을 깊이 탐구하며, 새로운 디지털 패러다임을 실험하는 연구소입니다.',
+        highlights: ['인공지능 기초 연구', '미래 교육 방법론 실험', '콘텐츠 패러다임 탐구', '오픈 리서치 아카이브'],
+        accent: 'from-cyan-500 to-violetBrand'
+      },
+      ddalgi: {
+        eyebrow: 'CONTENT COMMERCE · DDALGI SHOP',
+        name: 'DDALGI SHOP',
+        headline: '창의적 감성을 일상의 오브제로 연결하는 콘텐츠 커머스',
+        desc: '전자출판물, 디자인 문구류, 캐릭터 굿즈 및 감각적인 라이프스타일 상품을 통해 AICinK의 크리에이티브 가치를 일상 속 경험으로 확장하는 커머스 브랜드입니다.',
+        highlights: ['전자출판물 & 가이드북', '디자인 문구류', '브랜드 굿즈 제작', '라이프스타일 커머스'],
+        accent: 'from-roseBrand to-amber-500',
+        site: 'https://ddalgishop.com/',
+        registered: true
+      }
+    };
+
+    function renderBrandShowcase(key) {
+      const data = brandDetails[key];
+      if (!data) return;
+      const panel = document.getElementById('brandShowcase');
+      panel.innerHTML = `
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gallery border border-lineLight text-[11px] font-display font-bold tracking-widest uppercase text-violetBrand mb-5">
+            <span>${data.eyebrow}</span>
+          </div>
+          <h3 class="font-display text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mb-3">${data.name}${data.registered ? '<sup class="text-base sm:text-lg font-bold align-super ml-0.5">®</sup>' : ''}</h3>
+          <p class="text-sm sm:text-base font-bold bg-gradient-to-r ${data.accent} bg-clip-text text-transparent mb-4">${data.headline}</p>
+          <p class="text-sm sm:text-[15px] text-muted leading-[1.8] mb-8">${data.desc}</p>
+        </div>
+        <div>
+          <p class="font-display text-[11px] font-bold tracking-widest uppercase text-muted mb-3">KEY FOCUS AREAS</p>
+          <div class="grid grid-cols-2 gap-2.5 mb-7">
+            ${data.highlights.map((h, i) => `
+              <div class="rounded-xl bg-gallery border border-lineLight px-3.5 py-2.5 flex items-center gap-2">
+                <span class="text-[11px] font-display font-bold text-violetBrand tabular-nums">0${i + 1}</span>
+                <span class="text-xs sm:text-[13px] font-semibold text-ink">${h}</span>
+              </div>
+            `).join('')}
+          </div>
+          ${data.site ? `<a href="${data.site}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 mb-5 rounded-full bg-gradient-to-r from-roseBrand to-amber-500 text-white text-xs sm:text-sm font-bold hover:opacity-95 transition-opacity"><span>DDALGI SHOP 바로가기</span><span aria-hidden="true">↗</span></a><br />` : ''}
+          ${data.registered ? `<p class="text-[11px] text-muted mb-4">® DDALGI SHOP은 에이아이싱크(AICinK)의 등록상표입니다.</p>` : ''}
+          <a href="#contact" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-ink hover:text-violetBrand transition-colors">
+            <span>${data.name} 관련 협업·문의하기</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('#brandSelectors .brand-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#brandSelectors .brand-btn').forEach((b) => {
+          b.className = 'brand-btn text-left rounded-2xl p-6 bg-white text-ink border border-lineLight hover:border-violetBrand/50 transition-all duration-200';
+          const topBadge = b.querySelector('span:first-child');
+          const statusEl = b.querySelector('span:last-child');
+          const descEl = b.querySelector('p:last-of-type');
+          if (topBadge) topBadge.className = 'font-display text-xs font-bold tracking-widest uppercase text-muted';
+          if (statusEl) {
+            statusEl.textContent = 'View →';
+            statusEl.className = 'text-xs font-semibold text-muted';
+          }
+          if (descEl) descEl.className = 'text-xs sm:text-[13px] text-muted leading-relaxed';
+        });
+
+        btn.className = 'brand-btn text-left rounded-2xl p-6 bg-obsidian text-white border border-obsidian shadow-editorial transition-all duration-200';
+        const activeTop = btn.querySelector('span:first-child');
+        const activeStatus = btn.querySelector('span:last-child');
+        const activeDesc = btn.querySelector('p:last-of-type');
+        if (activeTop) activeTop.className = 'font-display text-xs font-bold tracking-widest uppercase text-violetLight';
+        if (activeStatus) {
+          activeStatus.textContent = 'Active';
+          activeStatus.className = 'text-xs font-bold text-roseLight';
+        }
+        if (activeDesc) activeDesc.className = 'text-xs sm:text-[13px] text-zinc-300 leading-relaxed';
+
+        renderBrandShowcase(btn.dataset.brand);
+      });
+    });
+
+    // 4. Official Courses & Slide-Over Cart Drawer
+    const coursesData = [
+      {
+        id: 'course-01',
+        category: 'basic',
+        badge: '입문 / 기초',
+        title: '생성형 AI 실무 입문 클래스',
+        titleEn: 'Generative AI Essentials Class',
+        price: 120000,
+        desc: '비전공자도 업무와 창작에 바로 적용할 수 있는 프롬프트 설계와 핵심 워크플로우를 익힙니다.',
+        target: 'AI를 처음 체계적으로 배우고 싶은 입문자·직장인',
+        tags: ['프롬프트 설계', '문서 자동화', '기초 실습'],
+        syllabus: [
+          '1강. 생성형 AI 구조 이해 및 목적별 도구 선택 전략',
+          '2강. 결과물 품질을 바꾸는 구조화 프롬프트 설계',
+          '3강. 기획서·보고서·이메일 실무 적용 실습',
+          '4강. 나만의 업무 자동화 프롬프트 템플릿 완성'
+        ]
+      },
+      {
+        id: 'course-02',
+        category: 'design',
+        badge: '이미지 · 디자인',
+        title: '그래픽 & 디지털 아트 마스터',
+        titleEn: 'Graphic & Digital Art Master',
+        price: 180000,
+        desc: 'Midjourney와 디자인 디렉팅 기법을 결합해 상업적 완성도의 비주얼 아트워크와 포트폴리오를 제작합니다.',
+        target: '디자이너·크리에이터·브랜드 마케터',
+        tags: ['Midjourney', '디지털 아트', '포트폴리오'],
+        syllabus: [
+          '1강. 시각 콘셉트 기획 및 아트 디렉션 프롬프트 설계',
+          '2강. 스타일 일관성 유지 및 캐릭터·오브젝트 제어',
+          '3강. 고해상도 업스케일링 및 리터칭 후가공 기법',
+          '4강. 브랜드 키비주얼 & 크리에이티브 포트폴리오 완성'
+        ]
+      },
+      {
+        id: 'course-03',
+        category: 'design',
+        badge: 'UI/UX · 게임 그래픽',
+        title: 'UI/UX 기획 & 게임 콘셉트 디자인',
+        titleEn: 'UI/UX Planning & Game Concept Design',
+        price: 220000,
+        desc: '사용자 중심 인터페이스 설계부터 게임 세계관 콘셉트 아트와 캐릭터 IP 확장까지 실전 프로젝트를 진행합니다.',
+        target: 'UI/UX 기획자·게임 아티스트·디자인 전공자',
+        tags: ['UI/UX 기획', '게임 그래픽', '프로토타입'],
+        syllabus: [
+          '1강. 사용자 리서치 기반 서비스 구조 및 와이어프레임 설계',
+          '2강. AI 보조 프로토타이핑 및 디자인 시스템 구축',
+          '3강. 게임 세계관·배경·캐릭터 콘셉트 아트 제작',
+          '4강. 실전 프로젝트 발표 및 1:1 디렉팅 피드백'
+        ]
+      },
+      {
+        id: 'course-04',
+        category: 'pipeline',
+        badge: '파이프라인 · 실무',
+        title: '크리에이티브 AI 파이프라인 & 전자출판',
+        titleEn: 'Creative AI Pipeline & e-Publishing',
+        price: 250000,
+        desc: '콘텐츠 기획·제작·자동화 파이프라인 구축부터 전자출판물 발행과 커머스 확장까지 전 과정을 다룹니다.',
+        target: '1인 크리에이터·실무 리더·AX 프로젝트 담당자',
+        tags: ['AI 파이프라인', '전자출판', '비즈니스 확장'],
+        syllabus: [
+          '1강. 반복 창작 공정을 줄이는 AI 자동화 파이프라인 설계',
+          '2강. 멀티모달 도구를 활용한 통합 콘텐츠 제작 실습',
+          '3강. 전자책(EPUB/PDF) 편집·디자인 및 출판 등록',
+          '4강. 브랜드 굿즈·커머스 연계 수익화 로드맵 수립'
+        ]
+      }
+    ];
+
+    let activeCourseFilter = 'all';
+    const savedCourseIds = new Set();
+
+    function formatWon(amount) {
+      return `${amount.toLocaleString('ko-KR')}원`;
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById('coursesGrid');
+      const list = activeCourseFilter === 'all'
+        ? coursesData
+        : coursesData.filter((c) => c.category === activeCourseFilter);
+
+      grid.innerHTML = '';
+      list.forEach((course) => {
+        const isSaved = savedCourseIds.has(course.id);
+        const card = document.createElement('div');
+        card.className = 'rounded-3xl bg-white border border-lineLight hover:border-violetBrand/50 p-6 flex flex-col justify-between shadow-editorial transition-all duration-300 hover:-translate-y-1';
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full bg-violetBrand/10 text-violetBrand text-[11px] font-bold">${course.badge}</span>
+              <span class="font-display text-sm font-extrabold text-ink tabular-nums">${formatWon(course.price)}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink leading-snug ${course.titleEn ? 'mb-1' : 'mb-2.5'}">${course.title}</h3>
+            ${course.titleEn ? `<p class="font-display text-[13px] font-semibold text-violetBrand whitespace-nowrap overflow-hidden text-ellipsis mb-2.5">${course.titleEn}</p>` : ''}
+            <p class="text-xs sm:text-[13px] text-muted leading-relaxed mb-5">${course.desc}</p>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              ${course.tags.map((t) => `<span class="px-2.5 py-1 rounded-lg bg-gallery border border-lineLight text-[11px] font-medium text-muted">#${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="pt-4 border-t border-lineLight flex items-center justify-between gap-2">
+            <button type="button" onclick="openCourseModal('${course.id}')" class="text-xs font-bold text-ink hover:text-violetBrand transition-colors">
+              커리큘럼 보기 ↗
+            </button>
+            <button type="button" onclick="toggleCourseCart('${course.id}')"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${isSaved ? 'bg-roseBrand text-white' : 'bg-obsidian hover:bg-violetBrand text-white'}">
+              ${isSaved ? '담김 ✓' : '담기 +'}
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('#courseFilters .course-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCourseFilter = btn.dataset.cfilter;
+        document.querySelectorAll('#courseFilters .course-pill').forEach((b) => {
+          b.className = 'course-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-muted border border-lineLight hover:border-obsidian hover:text-ink transition-all';
+        });
+        btn.className = 'course-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-obsidian text-white transition-all';
+        renderCourses();
+      });
+    });
+
+    function toggleCourseCart(id) {
+      const course = coursesData.find((c) => c.id === id);
+      if (!course) return;
+      if (savedCourseIds.has(id)) {
+        savedCourseIds.delete(id);
+        showToast(`"${course.title}" 클래스를 클래스함에서 제거했습니다.`);
+      } else {
+        savedCourseIds.add(id);
+        showToast(`"${course.title}" 클래스를 클래스함에 담았습니다.`);
+      }
+      updateCartUI();
+      renderCourses();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('headerCartBadge');
+      const drawerList = document.getElementById('cartDrawerList');
+      const drawerTotal = document.getElementById('cartDrawerTotal');
+      const formCartBox = document.getElementById('formCartBox');
+      const formCartTotal = document.getElementById('formCartTotal');
+      const formCartChips = document.getElementById('formCartChips');
+
+      const items = coursesData.filter((c) => savedCourseIds.has(c.id));
+      const total = items.reduce((sum, c) => sum + c.price, 0);
+
+      badge.textContent = items.length;
+      drawerTotal.textContent = formatWon(total);
+      formCartTotal.textContent = formatWon(total);
+
+      if (items.length === 0) {
+        drawerList.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <p class="text-sm font-bold text-ink mb-1">담긴 클래스가 없습니다</p>
+            <p class="text-xs text-muted">관심 있는 공식 클래스를 담아 예상 수강료를 확인해 보세요.</p>
+          </div>
+        `;
+        formCartBox.classList.add('hidden');
+      } else {
+        drawerList.innerHTML = items.map((c) => `
+          <div class="rounded-2xl bg-gallery border border-lineLight p-4 flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold text-violetBrand">${c.badge}</span>
+              <p class="text-sm font-bold text-ink mt-0.5">${c.title}</p>
+              <p class="text-xs font-extrabold text-muted mt-1 tabular-nums">${formatWon(c.price)}</p>
+            </div>
+            <button type="button" onclick="toggleCourseCart('${c.id}')" class="p-1.5 rounded-lg text-muted hover:text-roseBrand hover:bg-white transition-colors" aria-label="제거">
+              ×
+            </button>
+          </div>
+        `).join('');
+
+        formCartBox.classList.remove('hidden');
+        formCartChips.innerHTML = items.map((c) => `
+          <button type="button" onclick="toggleCourseCart('${c.id}')"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-violetBrand/30 text-violetBrand text-xs font-semibold hover:bg-violetBrand hover:text-white transition-colors">
+            <span>${c.title}</span>
+            <span aria-hidden="true">×</span>
+          </button>
+        `).join('');
+      }
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cartDrawerBackdrop').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawerBackdrop').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+      document.body.style.overflow = '';
+    }
+
+    function goToInquiryFromCart() {
+      closeCartDrawer();
+      const contactEl = document.getElementById('contact');
+      if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 5. Course Detail Modal & General Modal Helpers
+    function openCourseModal(id) {
+      const course = coursesData.find((c) => c.id === id);
+      if (!course) return;
+      document.getElementById('cModalBadge').textContent = course.badge;
+      document.getElementById('cModalTitle').textContent = course.title;
+      document.getElementById('cModalPrice').textContent = formatWon(course.price);
+      document.getElementById('cModalDesc').textContent = course.desc;
+      document.getElementById('cModalTarget').textContent = course.target;
+      document.getElementById('cModalSyllabus').innerHTML = course.syllabus
+        .map((s) => `<li class="flex items-start gap-2"><span class="text-violetBrand font-bold">•</span><span>${s}</span></li>`)
+        .join('');
+
+      const addBtn = document.getElementById('cModalAddBtn');
+      const isSaved = savedCourseIds.has(course.id);
+      addBtn.textContent = isSaved ? '클래스함에서 제거' : '클래스함에 담기 +';
+      addBtn.onclick = () => {
+        toggleCourseCart(course.id);
+        closeModal('courseModal');
+      };
+
+      openModal('courseModal');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    ['courseModal', 'confirmModal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCartDrawer();
+        closeModal('courseModal');
+        closeModal('confirmModal');
+      }
+    });
+
+    // 6. FAQ Accordion & Mobile Menu
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      if (item) item.classList.toggle('open');
+    }
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburgerIcon = document.getElementById('hamburgerIcon');
+    const closeIcon = document.getElementById('closeIcon');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      hamburgerIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.remove('hidden');
+        hamburgerIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    // 7. Inquiry Tabs, Form Validation & Confirmation Modal
+    document.querySelectorAll('#inquiryTabs .itype-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#inquiryTabs .itype-btn').forEach((b) => {
+          b.className = 'itype-btn py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-semibold text-muted hover:text-ink transition-all';
+        });
+        btn.className = 'itype-btn py-2.5 px-2 rounded-xl text-xs sm:text-[13px] font-bold bg-obsidian text-white transition-all';
+        document.getElementById('inquiryTypeInput').value = btn.dataset.itype;
+      });
+    });
+
+    function setFieldError(inputEl, hasError) {
+      const errMsg = inputEl.parentElement.querySelector('.err-msg');
+      if (hasError) {
+        inputEl.classList.add('border-roseBrand', 'bg-rose-50/40');
+        if (errMsg) errMsg.classList.remove('hidden');
+      } else {
+        inputEl.classList.remove('border-roseBrand', 'bg-rose-50/40');
+        if (errMsg) errMsg.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inquiryType = document.getElementById('inquiryTypeInput').value;
+      const senderName = document.getElementById('senderName');
+      const senderOrg = document.getElementById('senderOrg');
+      const senderPhone = document.getElementById('senderPhone');
+      const senderEmail = document.getElementById('senderEmail');
+      const senderMsg = document.getElementById('senderMsg');
+      const privacyCheck = document.getElementById('privacyCheck');
+      const privacyErr = document.getElementById('privacyErr');
+
+      let valid = true;
+      if (!senderName.value.trim()) { setFieldError(senderName, true); valid = false; } else setFieldError(senderName, false);
+      if (!senderPhone.value.trim() || senderPhone.value.trim().length < 8) { setFieldError(senderPhone, true); valid = false; } else setFieldError(senderPhone, false);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail.value.trim())) { setFieldError(senderEmail, true); valid = false; } else setFieldError(senderEmail, false);
+      if (!senderMsg.value.trim()) { setFieldError(senderMsg, true); valid = false; } else setFieldError(senderMsg, false);
+
+      if (!privacyCheck.checked) {
+        privacyErr.classList.remove('hidden');
+        valid = false;
+      } else {
+        privacyErr.classList.add('hidden');
+      }
+
+      if (!valid) return;
+
+      const selectedTitles = coursesData
+        .filter((c) => savedCourseIds.has(c.id))
+        .map((c) => c.title);
+
+      const detailsEl = document.getElementById('confirmDetails');
+      detailsEl.innerHTML = '';
+      const rows = [
+        { label: '문의 유형', value: inquiryType },
+        { label: '이름/담당자', value: senderName.value.trim() },
+        { label: '소속/기관', value: senderOrg.value.trim() || '개인/미입력' },
+        { label: '연락처', value: senderPhone.value.trim() },
+        { label: '이메일', value: senderEmail.value.trim() },
+      ];
+      if (selectedTitles.length > 0) {
+        rows.push({ label: '선택 클래스', value: selectedTitles.join(', ') });
+      }
+
+      rows.forEach((r) => {
+        const div = document.createElement('div');
+        div.className = 'flex justify-between gap-4';
+        div.innerHTML = `<span class="text-muted shrink-0">${r.label}</span><span class="font-semibold text-ink text-right"></span>`;
+        div.lastElementChild.textContent = r.value;
+        detailsEl.appendChild(div);
+      });
+
+      openModal('confirmModal');
+      e.target.reset();
+      savedCourseIds.clear();
+      updateCartUI();
+      renderCourses();
+    });
+
+    // 8. Toast Notification & Scroll Reveal Observer
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('toast-pop');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('toast-pop');
+      }, 2400);
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // 4-1. News & Notice 게시판
+    // ▶ 구글 시트로 관리하려면 아래 주소에 "웹에 게시(CSV)" 링크를 넣으세요. 비워두면 아래 newsData가 사용됩니다.
+    const NEWS_SHEET_CSV_URL = '';
+
+    // 시트를 쓰지 않을 때 사용하는 기본 게시글 (pinned: true 이면 목록 맨 위에 고정)
+    let newsData = [
+      {
+        type: 'press', pinned: false, date: '2026.11.21', source: '경향게임스',
+        title: '3매치 퍼즐게임 ‘베리 매치: 딸기샵 제니의 방’, 구글플레이 출시',
+        summary: 'AICinK가 개발한 캐주얼 3매치 퍼즐 게임 ‘베리 매치’의 구글 플레이 스토어 정식 론칭 소식이 보도되었습니다.',
+        url: 'https://www.khgames.co.kr/news/articleView.html?idxno=310586'
+      }
+    ];
+
+    const NEWS_PAGE_SIZE = 8;
+    let activeNewsFilter = 'all';
+    let newsPage = 1;
+    let newsQuery = '';
+    let openNewsKey = null;
+
+    function escHtml(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function normDate(d) {
+      const m = String(d || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+      return m ? `${m[1]}${m[2].padStart(2, '0')}${m[3].padStart(2, '0')}` : '00000000';
+    }
+
+    function getNewsList() {
+      const q = newsQuery.trim().toLowerCase();
+      return newsData
+        .filter((n) => activeNewsFilter === 'all' || n.type === activeNewsFilter)
+        .filter((n) => !q || (n.title + ' ' + n.summary + ' ' + (n.source || '')).toLowerCase().includes(q))
+        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || normDate(b.date).localeCompare(normDate(a.date)));
+    }
+
+    function renderNews() {
+      const list = getNewsList();
+      const totalPages = Math.max(1, Math.ceil(list.length / NEWS_PAGE_SIZE));
+      if (newsPage > totalPages) newsPage = totalPages;
+      const start = (newsPage - 1) * NEWS_PAGE_SIZE;
+      const rows = list.slice(start, start + NEWS_PAGE_SIZE);
+
+      document.getElementById('newsCount').textContent = list.length;
+      const wrap = document.getElementById('newsList');
+
+      if (rows.length === 0) {
+        wrap.innerHTML = '<div class="px-7 py-14 text-center text-sm text-zinc-500">등록된 게시글이 없습니다.</div>';
+      } else {
+        wrap.innerHTML = rows.map((n, i) => {
+          const key = `${n.date}|${n.title}`;
+          const isOpen = openNewsKey === key;
+          const isPress = n.type === 'press';
+          const tag = isPress ? 'bg-roseBrand/15 text-roseLight' : 'bg-violetBrand/15 text-violetLight';
+          const label = isPress ? '뉴스·보도' : '공지사항';
+          const no = n.pinned ? '<span class="text-violetLight">고정</span>' : (list.length - (start + i));
+          const link = /^https?:\/\//i.test(n.url || '')
+            ? `<a href="${escHtml(n.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 text-xs sm:text-sm font-bold text-violetLight hover:text-white transition-colors">${isPress ? '기사 원문 보기' : '자세히 보기'} <span aria-hidden="true">↗</span></a>` : '';
+          return `
+            <div>
+              <button type="button" data-nkey="${escHtml(key)}" aria-expanded="${isOpen}"
+                class="news-row w-full text-left grid grid-cols-[1fr_auto] sm:grid-cols-[72px_104px_1fr_130px] gap-x-4 gap-y-1.5 items-center px-5 sm:px-7 py-4 hover:bg-white/[0.03] transition-colors">
+                <span class="hidden sm:block text-xs font-display font-bold text-zinc-500 tabular-nums">${no}</span>
+                <span class="order-1 sm:order-none"><span class="inline-block px-2.5 py-1 rounded-full ${tag} text-[11px] font-bold">${label}</span></span>
+                <span class="col-span-2 sm:col-span-1 order-3 sm:order-none text-sm sm:text-[15px] font-bold ${isOpen ? 'text-violetLight' : 'text-white'} leading-snug">${escHtml(n.title)}</span>
+                <span class="order-2 sm:order-none text-right text-[11px] sm:text-xs font-display font-semibold text-zinc-400 tabular-nums">${escHtml(n.date)}</span>
+              </button>
+              <div class="${isOpen ? '' : 'hidden'} px-5 sm:px-7 pb-6 sm:pl-[calc(72px+104px+2.75rem)]">
+                <div class="rounded-2xl bg-white/[0.03] border border-lineDark p-5">
+                  <p class="text-xs sm:text-[13.5px] text-zinc-300 leading-[1.8] whitespace-pre-line">${escHtml(n.summary)}</p>
+                  ${n.source ? `<p class="mt-3 text-[11px] text-zinc-500">출처 · ${escHtml(n.source)}</p>` : ''}
+                  ${link}
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      // Pagination
+      const pager = document.getElementById('newsPager');
+      if (totalPages <= 1) { pager.innerHTML = ''; return; }
+      const btn = (label, page, active, disabled) =>
+        `<button type="button" data-npage="${page}" ${disabled ? 'disabled' : ''} class="min-w-[34px] h-[34px] px-2 rounded-lg text-xs font-bold tabular-nums transition-colors ${active ? 'bg-white text-obsidian' : 'text-zinc-400 hover:text-white hover:bg-white/10'} ${disabled ? 'opacity-30 pointer-events-none' : ''}">${label}</button>`;
+      let html = btn('‹', newsPage - 1, false, newsPage === 1);
+      for (let p = 1; p <= totalPages; p++) html += btn(p, p, p === newsPage, false);
+      html += btn('›', newsPage + 1, false, newsPage === totalPages);
+      pager.innerHTML = html;
+    }
+
+    document.getElementById('newsList').addEventListener('click', (e) => {
+      const row = e.target.closest('.news-row');
+      if (!row) return;
+      const key = row.dataset.nkey;
+      openNewsKey = openNewsKey === key ? null : key;
+      renderNews();
+    });
+
+    document.getElementById('newsPager').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-npage]');
+      if (!b) return;
+      newsPage = parseInt(b.dataset.npage, 10);
+      openNewsKey = null;
+      renderNews();
+    });
+
+    document.getElementById('newsSearch').addEventListener('input', (e) => {
+      newsQuery = e.target.value;
+      newsPage = 1;
+      openNewsKey = null;
+      renderNews();
+    });
+
+    document.querySelectorAll('#newsFilters .news-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeNewsFilter = btn.dataset.nfilter;
+        newsPage = 1;
+        openNewsKey = null;
+        document.querySelectorAll('#newsFilters .news-pill').forEach((b) => {
+          b.className = 'news-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/[0.05] text-zinc-400 border border-white/10 hover:text-white transition-all';
+        });
+        btn.className = 'news-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-obsidian transition-all';
+        renderNews();
+      });
+    });
+
+    // 구글 시트(CSV) 불러오기 — 열 순서: 등록일 | 분류 | 제목 | 내용 | 링크 | 출처 | 고정(Y)
+    function parseCSV(text) {
+      const rows = []; let row = [], cur = '', q = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (q) {
+          if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; }
+          else if (c === '"') q = false;
+          else cur += c;
+        } else if (c === '"') q = true;
+        else if (c === ',') { row.push(cur); cur = ''; }
+        else if (c === '\n' || c === '\r') {
+          if (c === '\r' && text[i + 1] === '\n') i++;
+          row.push(cur); cur = ''; rows.push(row); row = [];
+        } else cur += c;
+      }
+      if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+      return rows;
+    }
+
+    async function loadNewsFromSheet() {
+      if (!NEWS_SHEET_CSV_URL) return;
+      try {
+        const res = await fetch(NEWS_SHEET_CSV_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const rows = parseCSV(await res.text()).slice(1).filter((r) => (r[2] || '').trim());
+        const loaded = rows.map((r) => {
+          const t = (r[1] || '').trim();
+          return {
+            date: (r[0] || '').trim(),
+            type: /보도|뉴스|press|news/i.test(t) ? 'press' : 'notice',
+            title: (r[2] || '').trim(),
+            summary: (r[3] || '').trim(),
+            url: (r[4] || '').trim(),
+            source: (r[5] || '').trim(),
+            pinned: /^(y|yes|1|true|고정)$/i.test((r[6] || '').trim())
+          };
+        });
+        if (loaded.length) { newsData = loaded; renderNews(); }
+      } catch (err) {
+        console.warn('게시판 시트를 불러오지 못해 기본 게시글을 표시합니다.', err);
+      }
+    }
+
+    // 4-2. Books / Publishing (새 책은 booksData 배열에 추가하세요. cover에 이미지 주소를 넣으면 표지가 표시됩니다)
+    const booksData = [
+      {
+        title: '딸기요정 제니의 마음 포켓',
+        subtitle: 'Ddalgi Fairy Jenny’s Heart Pocket',
+        badge: '감성 그림책',
+        author: '딸기 DDALGI',
+        date: '2025.06.05',
+        format: 'eBook',
+        pages: '약 31쪽',
+        price: '4,500원',
+        isbn: '9791112003607',
+        desc: '마음이 힘든 어느 날, 딸기요정 제니는 당신에게 작은 마법을 건넵니다.\n사랑과 용기의 ‘마음 포켓’은 지친 마음에 따뜻한 빛이 되어 줄 거예요.\n\n이 감성 그림책은 조용히 응원하고 싶은 누군가에게 작은 씨앗 같은 위로를 건네기 위해 쓰여졌습니다.',
+        toc: ['제니의 첫 인사', '외로운 마음의 하루', '어느 날 마주한 따뜻한 포켓', '하트 씨앗이 피어나는 순간', '전해지는 작은 마법', '포근한 별빛이 마음을 감싸요', '너에게 닿은 사랑', '마음 정원에 핀 꽃', '다시 만난 제니의 미소', '오늘도, 당신을 위한 마음 포켓'],
+        authorBio: '따뜻한 이야기를 전하고 싶은 마음으로 오늘도 조용히 그림을 그리고 글을 씁니다. “딸기요정 제니의 마음 포켓”은 누군가의 마음 속 깊이, 작게나마 빛이 되기를 바라는 마음에서 조심스레 탄생한 이야기입니다. 그저 이 책이, 지친 하루 속 당신에게 작고 따뜻한 위로가 되었으면 좋겠습니다.',
+        cover: 'data:image/jpeg;base64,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5ai2Z586bpzcZdBR92ijPaiqW7MwooopgITQQxIC9aCOadG/lypIrbWU5BPOSKUvIcRrAqwB604fdqW8u57+6a7udvmPydowB+FRD7tJXtqE7dD7l/4Jz9fiV/3C/wD27opf+Cc4P/Fyjjj/AIln/t3RXDV+JnqUP4aPhcKFAAHAGBS0UV6Vjzg7YwMehpMDGMcUtFKyAKKKKYrIKKKKAsFFFFAWCiiigLBRRRQFgooooCw9JZIzlGINW49Z1OLHl3TDHT5R/hVGis50ac/iin8jSFSUPhdjaj8WeIYv9XqLL/2zT/CrC+OvFSjjVT/35j/+JrnaK53l+Fe9KP8A4Cv8jojj8VHarL73/mdIvj3xahyurEH/AK4R/wDxNSf8LE8Y/wDQY/8AJeL/AOJrl6Kl5Zg3/wAuY/8AgK/yL/tPGf8AP6X/AIE/8zqh8SPGi9Nax/27xf8AxNVb3xv4m1GNUvtQSdVOQHtojj/x2ufoojlmDi7xoxT/AMK/yFLMsZJWdaX/AIE/8zcTxf4gjtZLZLyIRSffX7NFz/47SWfi7X7BHWzu4oQ4w222i5H/AHzWJRV/UMN/z6j9yIWOxK/5eS+9mvB4n1m2uvtMFxBHL/fFtFn/ANBp58Wa8YGh+1xeWz+Yyi2iALev3axaKf1HDf8APuP3IPr2J/5+S+9mwPFOuCOWMXUW2UYcfZ4vm/8AHaZ/wkesAqRcx/KML+4j4H/fNZVFH1HDf8+4/cg+vYn/AJ+S+9m6vjLxIi7V1HA9PJj/APiaP+Ey8Sf9BH/yDH/8TWFRU/2fhf8An1H/AMBX+RSzHFrarL/wJ/5m43jDxGwwdRP/AH6T/wCJqJvE+uOctfk/9s1/wrIoprAYZbUo/ciZY7Ey3qS+9l6XWdSm/wBZdFv+Agf0qnJI8rbpG3Gm0VtChTh8MUvkYTqzn8bb9QooorUzsgooopWQ7EkNxPbXUVzBK0csR3I6nBU12i/GD4jJGEXxEcAY5tICcfXZXD0VzV8DhsQ061OMmu6T/M3o4qtQ/hTcfRtfkWLy9utQ1CS+vJ2luJCWZzxk/h0qv3oorojCMYqMVZIxlJyd5O7CiiiqFYKKKKBWCjp/Oiigdg9fejtRRQKyNXSPEviDQI5U0TWb3T1mIMgtpTHvI6Zx1xk/maKyqKlwi+hanJaJhRRRVEhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf/Z',
+        stores: [
+          { label: '예스24에서 보기', url: 'https://www.yes24.com/product/goods/147572870' },
+          { label: '알라딘에서 보기', url: 'https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&SearchWord=9791112003607' }
+        ]
+      }
+    ];
+
+    function renderBooks() {
+      const grid = document.getElementById('booksGrid');
+      if (!grid) return;
+      grid.innerHTML = booksData.map((b) => {
+        const cover = b.cover
+          ? `<img src="${escHtml(b.cover)}" alt="${escHtml(b.title)} 표지" class="w-full h-full object-cover" loading="lazy" />`
+          : `<div class="w-full h-full flex flex-col justify-between p-6 bg-gradient-to-br from-roseBrand via-fuchsia-500 to-violetBrand text-white">
+               <span class="font-display text-[10px] font-bold tracking-[0.2em] uppercase opacity-80">DDALGI BOOKS</span>
+               <div>
+                 <p class="text-2xl font-extrabold leading-tight mb-2">${escHtml(b.title)}</p>
+                 <p class="font-serif italic text-sm opacity-90">${escHtml(b.subtitle || '')}</p>
+               </div>
+               <span class="font-display text-xs font-bold">${escHtml(b.author)}</span>
+             </div>`;
+        const meta = [
+          ['저자', b.author], ['발행일', b.date], ['정가', b.price],
+          ['형태', b.format], ['분량', b.pages], ['ISBN', b.isbn]
+        ].filter((m) => m[1]).map((m) => `
+          <div class="rounded-xl bg-gallery border border-lineLight px-3.5 py-2.5">
+            <p class="text-[10px] font-bold text-muted mb-0.5">${m[0]}</p>
+            <p class="text-xs sm:text-[13px] font-semibold text-ink tabular-nums break-all">${escHtml(m[1])}</p>
+          </div>`).join('');
+        const storeList = (b.stores || []).filter((x) => /^https?:\/\//i.test(x.url || ''));
+        const store = storeList.map((x, i) => `<a href="${escHtml(x.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full ${i === 0 ? 'bg-obsidian hover:bg-violetBrand' : 'bg-roseBrand hover:bg-violetBrand'} text-white text-sm font-bold transition-colors"><span>${escHtml(x.label)}</span><span aria-hidden="true">↗</span></a>`).join('');
+        const toc = (b.toc || []).length
+          ? `<div class="mb-7"><p class="text-xs font-bold text-ink mb-2.5">목차</p><ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-[13px] text-muted">${b.toc.map((t, i) => `<li class="flex gap-2"><span class="font-display font-bold text-violetBrand tabular-nums">${String(i + 1).padStart(2, '0')}</span><span>${escHtml(t)}</span></li>`).join('')}</ol></div>` : '';
+        const bio = b.authorBio
+          ? `<div class="mb-7 rounded-2xl bg-violetBrand/[0.05] border border-violetBrand/10 p-4 sm:p-5"><p class="text-xs font-bold text-ink mb-1.5">저자 소개</p><p class="text-xs sm:text-[13px] text-muted leading-[1.85]">${escHtml(b.authorBio)}</p></div>` : '';
+        return `
+          <article class="rounded-3xl bg-gallery border border-lineLight p-5 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-10 items-center shadow-editorial">
+            <div class="md:col-span-4 lg:col-span-3">
+              <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-editorial border border-lineLight max-w-[280px] mx-auto md:max-w-none">${cover}</div>
+            </div>
+            <div class="md:col-span-8 lg:col-span-9">
+              <span class="inline-block px-2.5 py-1 rounded-full bg-violetBrand/10 text-violetBrand text-[11px] font-bold mb-3">${escHtml(b.badge || '도서')}</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink leading-snug">${escHtml(b.title)}</h3>
+              ${b.subtitle ? `<p class="font-serif italic text-base text-muted mt-1 mb-4">${escHtml(b.subtitle)}</p>` : '<div class="mb-4"></div>'}
+              <p class="text-sm sm:text-[15px] text-muted leading-[1.85] mb-6 whitespace-pre-line">${escHtml(b.desc)}</p>
+              <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 mb-7">${meta}</div>
+              ${toc}
+              ${bio}
+              <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+                ${store}
+                <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white border border-lineLight hover:border-obsidian text-ink text-sm font-semibold transition-colors"><span>출판·단체 구매 문의</span><span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    // Initial Render
+    renderStudioPreview('art');
+    renderBrandShowcase('aicink');
+    renderCourses();
+    renderBooks();
+    renderNews();
+    loadNewsFromSheet();
+    updateCartUI();
+  </script>
+
+  <script>
+    // 심플 게시판 (공유 저장소 사용)
+    (async function initBoard() {
+      const statusEl = document.getElementById('boardStatus');
+      const listEl = document.getElementById('boardList');
+      const formEl = document.getElementById('boardForm');
+      const msgEl = document.getElementById('boardMsg');
+      const showOffline = () => {
+        statusEl.textContent = '게시판은 곧 오픈 예정입니다. 조금만 기다려 주세요.';
+        formEl.classList.add('hidden');
+      };
+      let timer = setTimeout(showOffline, 10000);
+      let db = null, uid = null, owner = false;
+      try {
+        if (!window.claude || !claude.use) throw new Error('no runtime');
+        db = await claude.use('db');
+        const user = await claude.use('user');
+        if (user) { try { uid = await user.id(); owner = await user.isOwner(); } catch (e) {} }
+      } catch (e) { db = null; }
+      if (!db) { clearTimeout(timer); showOffline(); return; }
+
+      const fmt = (t) => { const d = new Date(t || 0); return isNaN(d) ? '' : d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); };
+      const col = db.collection('posts');
+
+      col.orderBy('createdAt', 'desc').limit(50).onSnapshot((snap) => {
+        clearTimeout(timer);
+        listEl.innerHTML = '';
+        if (snap.empty || !snap.docs.length) { statusEl.textContent = '아직 등록된 글이 없습니다. 첫 글을 남겨 보세요.'; statusEl.classList.remove('hidden'); return; }
+        statusEl.classList.add('hidden');
+        snap.docs.forEach((d) => {
+          const p = d.data();
+          const li = document.createElement('li');
+          li.className = 'py-4';
+          const head = document.createElement('div');
+          head.className = 'flex items-start justify-between gap-3';
+          const t = document.createElement('p');
+          t.className = 'text-sm font-bold text-ink break-words';
+          t.textContent = p.title || '(제목 없음)';
+          const meta = document.createElement('span');
+          meta.className = 'shrink-0 text-[11px] text-muted tabular-nums';
+          meta.textContent = (p.name || '익명') + ' · ' + fmt(p.createdAt);
+          head.append(t, meta);
+          const body = document.createElement('p');
+          body.className = 'mt-1.5 text-xs sm:text-[13px] text-muted leading-[1.8] whitespace-pre-line break-words';
+          body.textContent = p.body || '';
+          li.append(head, body);
+          if (owner || (uid && p.authorId === uid)) {
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'mt-2 text-[11px] font-semibold text-roseBrand hover:underline';
+            del.textContent = '삭제';
+            let armed = false;
+            del.addEventListener('click', async () => {
+              if (!armed) { armed = true; del.textContent = '정말 삭제할까요? 한 번 더 누르세요'; return; }
+              try { await col.doc(d.id).delete(); } catch (e) { msgEl.textContent = '삭제하지 못했습니다.'; }
+            });
+            li.append(del);
+          }
+          listEl.append(li);
+        });
+      }, () => { clearTimeout(timer); statusEl.classList.remove('hidden'); statusEl.textContent = '게시글을 불러오지 못했습니다.'; });
+
+      formEl.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('boardName').value.trim();
+        const title = document.getElementById('boardTitle').value.trim();
+        const body = document.getElementById('boardBody').value.trim();
+        msgEl.textContent = '';
+        if (!title || !body) { msgEl.textContent = '제목과 내용을 입력해 주세요.'; return; }
+        const btn = document.getElementById('boardSubmit');
+        btn.disabled = true;
+        try {
+          await col.add({ name: name || '익명', title, body, authorId: uid || null, createdAt: Date.now() });
+          document.getElementById('boardTitle').value = '';
+          document.getElementById('boardBody').value = '';
+        } catch (err) {
+          msgEl.textContent = err && err.code === 'permission_denied' ? '글쓰기 권한이 없습니다.' : '글을 올리지 못했습니다. 잠시 후 다시 시도해 주세요.';
+        }
+        btn.disabled = false;
+      });
+    })();
+  </script>
 </body>
 </html>
